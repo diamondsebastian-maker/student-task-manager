@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Task Manager – Organize your assignments, deadlines, and study goals in one beautiful dashboard." />
+  <title>Student Task Manager</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───────────────────────── HEADER ───────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📚</span>
+        <div>
+          <h1 class="logo-title">Student Task Manager</h1>
+          <p class="logo-sub">Stay organised. Stay ahead.</p>
+        </div>
+      </div>
+
+      <!-- Dark-mode toggle -->
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ───────────────────────── MAIN ───────────────────────── -->
+  <main class="main">
+
+    <!-- Dashboard cards -->
+    <section class="dashboard" aria-label="Task statistics">
+      <div class="card card--total" id="cardTotal">
+        <div class="card-icon">📋</div>
+        <div class="card-info">
+          <span class="card-label">Total Tasks</span>
+          <span class="card-count" id="totalCount">0</span>
+        </div>
+      </div>
+      <div class="card card--completed" id="cardCompleted">
+        <div class="card-icon">✅</div>
+        <div class="card-info">
+          <span class="card-label">Completed</span>
+          <span class="card-count" id="completedCount">0</span>
+        </div>
+      </div>
+      <div class="card card--pending" id="cardPending">
+        <div class="card-icon">⏳</div>
+        <div class="card-info">
+          <span class="card-label">Pending</span>
+          <span class="card-count" id="pendingCount">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add task form -->
+    <section class="form-section" aria-label="Add new task">
+      <h2 class="section-title">
+        <span class="section-title-icon">➕</span> Add New Task
+      </h2>
+      <form id="taskForm" class="task-form" novalidate>
+        <div class="form-row">
+          <!-- Task title -->
+          <div class="form-group form-group--wide">
+            <label class="form-label" for="taskTitle">Task Title <span class="required">*</span></label>
+            <input
+              type="text"
+              id="taskTitle"
+              class="form-input"
+              placeholder="e.g. Complete Maths assignment…"
+              maxlength="120"
+              autocomplete="off"
+              required
+            />
+            <span class="error-msg" id="titleError">Please enter a task title.</span>
+          </div>
+
+          <!-- Due date -->
+          <div class="form-group">
+            <label class="form-label" for="taskDate">Due Date <span class="required">*</span></label>
+            <input
+              type="date"
+              id="taskDate"
+              class="form-input"
+              required
+            />
+            <span class="error-msg" id="dateError">Please select a due date.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- Priority -->
+          <div class="form-group">
+            <label class="form-label" for="taskPriority">Priority</label>
+            <div class="priority-selector" id="taskPriority" role="group" aria-label="Select priority">
+              <button type="button" class="priority-btn priority-btn--high active" data-priority="High" id="prioHigh">🔴 High</button>
+              <button type="button" class="priority-btn priority-btn--medium" data-priority="Medium" id="prioMedium">🟡 Medium</button>
+              <button type="button" class="priority-btn priority-btn--low" data-priority="Low" id="prioLow">🟢 Low</button>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-group form-group--submit">
+            <button type="submit" class="btn-add" id="addTaskBtn">
+              <span class="btn-icon">+</span> Add Task
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Task list -->
+    <section class="list-section" aria-label="Task list">
+      <div class="list-header">
+        <h2 class="section-title">
+          <span class="section-title-icon">📝</span> My Tasks
+        </h2>
+
+        <!-- Filter tabs -->
+        <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+          <button class="filter-tab active" role="tab" data-filter="all" id="filterAll" aria-selected="true">All</button>
+          <button class="filter-tab" role="tab" data-filter="pending" id="filterPending" aria-selected="false">Pending</button>
+          <button class="filter-tab" role="tab" data-filter="completed" id="filterCompleted" aria-selected="false">Completed</button>
+        </div>
+      </div>
+
+      <!-- Task items container -->
+      <div id="taskList" class="task-list" role="list" aria-live="polite" aria-label="Task items">
+        <!-- Tasks rendered by JS -->
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state" aria-hidden="true">
+        <div class="empty-state-icon">🎯</div>
+        <h3 class="empty-state-title">No tasks yet!</h3>
+        <p class="empty-state-sub">Add your first task above and start crushing your goals.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ───────────────────────── FOOTER ───────────────────────── -->
+  <footer class="footer">
+    <p>Built with ❤️ for students &bull; Data saved locally in your browser</p>
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
