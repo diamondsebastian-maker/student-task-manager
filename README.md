@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📚 Student Task Manager
 
 A clean, modern, and fully responsive task management web app built for students — with **zero frameworks, zero backends, and zero cost**.
@@ -122,3 +123,6 @@ This file makes the app **actually work** using JavaScript.
 ---
 
 *Built with ❤️ for students — your data lives entirely in your browser and is never sent anywhere.*
+=======
+# student-task-manager
+>>>>>>> 8a80ed4b91b6dc66b905f7064b11ba98d55c27d4
